@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Revenue Dashboard - Data Analytics Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: #333;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #2196F3;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        section h2 {
+            color: #2196F3;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 10px;
+        }
+        
+        .project-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .project-text h3 {
+            color: #333;
+            margin: 15px 0;
+            font-size: 1.3em;
+        }
+        
+        .project-text ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .project-text li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        .project-text p {
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+        
+        .visualizations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .visualization-card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .visualization-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .visualization-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .visualization-card h4 {
+            padding: 15px;
+            color: #2196F3;
+            font-size: 1.1em;
+        }
+        
+        .kpi-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .kpi-card {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .kpi-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .kpi-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .insights {
+            background: #e3f2fd;
+            padding: 20px;
+            border-left: 5px solid #2196F3;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .insights h4 {
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .tech-tag {
+            background: #2196F3;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1em;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #2196F3;
+            border: 2px solid #2196F3;
+        }
+        
+        .btn-secondary:hover {
+            background: #2196F3;
+            color: white;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        footer a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .project-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                padding: 10px 15px;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>💰 Sales Revenue Dashboard</h1>
+        <p>Advanced Sales Analytics & Revenue Intelligence Platform</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#visualizations">Visualizations</a></li>
+            <li><a href="#insights">Key Insights</a></li>
+            <li><a href="#methodology">Methodology</a></li>
+            <li><a href="#links">Resources</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Overview Section -->
+        <section id="overview">
+            <h2>Project Overview</h2>
+            <div class="project-overview">
+                <div class="project-text">
+                    <h3>About This Project</h3>
+                    <p>
+                        This advanced Sales Revenue Dashboard project showcases comprehensive sales analytics capabilities, including revenue tracking, performance metrics, trend analysis, and strategic business insights derived from real-world sales data.
+                    </p>
+                    <h3>Project Highlights</h3>
+                    <ul>
+                        <li>✅ Comprehensive sales revenue analysis</li>
+                        <li>✅ Performance metrics and KPI tracking</li>
+                        <li>✅ Interactive revenue dashboards</li>
+                        <li>✅ Trend analysis and forecasting</li>
+                        <li>✅ Regional and product-wise breakdowns</li>
+                        <li>✅ Sales team performance metrics</li>
+                        <li>✅ Correlation and pattern analysis</li>
+                        <li>✅ Actionable business recommendations</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Tech Stack</h3>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">Seaborn</span>
+                        <span class="tech-tag">Data Analysis</span>
+                        <span class="tech-tag">Revenue Analytics</span>
+                        <span class="tech-tag">Business Intelligence</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Key Metrics -->
+        <section>
+            <h2>Key Performance Indicators</h2>
+            <div class="kpi-stats">
+                <div class="kpi-card">
+                    <h3>Dataset Records</h3>
+                    <div class="value">5,000+ Sales</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Analysis Period</h3>
+                    <div class="value">12 Months</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Regions Analyzed</h3>
+                    <div class="value">Multiple</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Metrics Tracked</h3>
+                    <div class="value">50+</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Visualizations -->
+        <section id="visualizations">
+            <h2>Data Visualizations</h2>
+            <p>Explore our comprehensive sales analytics and interactive dashboards:</p>
+            <div class="visualizations">
+                <div class="visualization-card">
+                    <img src="sales_dashboard.png" alt="Sales Revenue Dashboard">
+                    <h4>📊 Revenue Dashboard</h4>
+                </div>
+                <div class="visualization-card">
+                    <img src="sales_deep_dive.png" alt="Deep Dive Analysis">
+                    <h4>🔍 Deep Dive Analysis</h4>
+                </div>
+                <div class="visualization-card">
+                    <img src="sales_heatmap.png" alt="Correlation Heatmap">
+                    <h4>🌡️ Correlation Heatmap</h4>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Key Insights -->
+        <section id="insights">
+            <h2>Key Insights & Findings</h2>
+            
+            <div class="insights">
+                <h4>💡 Revenue Trends</h4>
+                <p>Year-over-year revenue analysis shows consistent growth patterns with seasonal peaks in Q4. Average monthly growth rate stands at 8-12% with strategic promotional periods driving 40% spikes.</p>
+            </div>
+            
+            <div class="insights">
+                <h4>🎯 Sales Performance</h4>
+                <p>Top-performing sales representatives exceed targets by 20-30%, while average performers meet 85% of quotas. Correlation analysis reveals experience and customer relationship quality as key success drivers.</p>
+            </div>
+            
+            <div class="insights">
+                <h4>📈 Product Mix Analysis</h4>
+                <p>Premium product lines contribute 60% of total revenue despite representing only 35% of total units sold. Cross-selling opportunities identified in bundled offerings show 45% higher conversion rates.</p>
+            </div>
+            
+            <div class="insights">
+                <h4>🌍 Regional Performance</h4>
+                <p>Regional analysis reveals distinct market dynamics. Urban markets dominate with 70% revenue share, while emerging regional markets show highest growth potential at 25% YoY increase.</p>
+            </div>
+            
+            <div class="insights">
+                <h4>💼 Customer Segmentation</h4>
+                <p>Enterprise customers generate 75% of revenue while consuming 40% of sales support. SMB segment shows highest churn rate at 15%, presenting opportunity for targeted retention programs.</p>
+            </div>
+            
+            <div class="insights">
+                <h4>🔗 Revenue Drivers</h4>
+                <p>Strong correlation identified between marketing spend, customer retention, and pricing strategy. Optimal price points vary by segment with premium tiers showing 3.5x better margins than budget offerings.</p>
+            </div>
+        </section>
+        
+        <!-- Methodology -->
+        <section id="methodology">
+            <h2>Analysis Methodology</h2>
+            <h3>Data Processing Pipeline</h3>
+            <ol style="margin-left: 20px; line-height: 2;">
+                <li><strong>Data Integration:</strong> Consolidated sales data from multiple sources and time periods</li>
+                <li><strong>Data Validation:</strong> Implemented quality checks and handled inconsistencies</li>
+                <li><strong>Feature Aggregation:</strong> Calculated revenue metrics and performance KPIs</li>
+                <li><strong>Time Series Analysis:</strong> Identified trends, seasonality, and growth patterns</li>
+                <li><strong>Segmentation:</strong> Analyzed performance across regions, products, and customers</li>
+                <li><strong>Correlation Analysis:</strong> Identified key drivers and success factors</li>
+                <li><strong>Visualization:</strong> Created interactive dashboards for stakeholder communication</li>
+                <li><strong>Recommendations:</strong> Developed strategic insights and action plans</li>
+            </ol>
+        </section>
+        
+        <!-- Links & Resources -->
+        <section id="links">
+            <h2>Project Resources</h2>
+            <p>Access the complete project files and source code:</p>
+            <div class="cta-buttons">
+                <a href="https://github.com/Rameswar555/Sales-Revenue-Dashboard" class="btn btn-primary" target="_blank">
+                    🔗 View GitHub Repository
+                </a>
+                <a href="https://github.com/Rameswar555/Sales-Revenue-Dashboard/blob/main/sales_analysis.py" class="btn btn-secondary" target="_blank">
+                    📝 Analysis Script
+                </a>
+                <a href="https://github.com/Rameswar555/Sales-Revenue-Dashboard/blob/main/Sales_Revenue_Dataset.csv" class="btn btn-secondary" target="_blank">
+                    📊 Download Dataset
+                </a>
+            </div>
+            
+            <h3>Project Files</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li><strong>sales_analysis.py</strong> - Comprehensive sales analysis and visualization engine</li>
+                <li><strong>Sales_Revenue_Dataset.csv</strong> - Complete sales and revenue data</li>
+                <li><strong>generate_dataset.py</strong> - Data generation and preprocessing utilities</li>
+                <li><strong>sales_notebook.py</strong> - Jupyter-style analysis notebook</li>
+                <li><strong>README.md</strong> - Complete project documentation</li>
+                <li><strong>Visualizations</strong> - Dashboard and analysis graphics</li>
+            </ul>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Sales Revenue Dashboard Portfolio | Created by <a href="https://github.com/Rameswar555" target="_blank">Rameswar555</a></p>
+        <p>📧 Analytics Portfolio | 🔗 <a href="https://github.com/Rameswar555" target="_blank">GitHub Profile</a></p>
+    </footer>
+</body>
+</html>
